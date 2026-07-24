@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Fade Out Image</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background: #fff;
+      }
+
+      .fade-img {
+        width: 300px;
+        transition: opacity 2.5s ease-in-out;
+        opacity: 1;
+      }
+
+      .fade-img:hover {
+        opacity: 0.05;
+      }
+    </style>
+  </head>
+  <body>
+    <img class="fade-img" src="../angular-logo.png" alt="fade image" />
+  </body>
+</html>

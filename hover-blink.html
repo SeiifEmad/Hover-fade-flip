@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hover to Blink</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background: #fff;
+        font-family: Arial, sans-serif;
+      }
+
+      .blink-btn {
+        padding: 14px 40px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+        background: linear-gradient(135deg, #e0d4ff, #ffd6f0);
+        border: 2px solid #7a5cff;
+        border-radius: 30px;
+        cursor: pointer;
+        outline: none;
+        transition: color 0.3s ease;
+      }
+
+      .blink-btn:hover {
+        color: #8a2be2;
+        animation: blinkGlow 1s infinite alternate;
+      }
+
+      @keyframes blinkGlow {
+        from {
+          box-shadow: 0 0 5px 2px rgba(122, 92, 255, 0.4);
+        }
+        to {
+          box-shadow: 0 0 25px 8px rgba(255, 105, 220, 0.9);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="blink-btn">Hover to Blink</button>
+  </body>
+</html>

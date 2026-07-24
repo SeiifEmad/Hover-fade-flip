@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Half Circle Flip</title>
+<style>
+  body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    background:#fafafa;
+  }
+
+  .stage{
+    width:220px;
+    height:220px;
+    position:relative;
+  }
+
+  .mover{
+    position:absolute;
+    left:0;
+    top:0;
+    width:220px;
+    height:110px;
+    transition: transform 1s ease-in-out;
+  }
+
+  .mover.atBottom{
+    transform: translateY(110px);
+  }
+
+  .flipInner{
+    position:relative;
+    width:220px;
+    height:110px;
+    transform-style:preserve-3d;
+    perspective:1000px;
+    transition: transform 1s ease-in-out;
+  }
+
+  .flipInner.flipped{
+    transform: rotateX(180deg);
+  }
+
+  .front, .back{
+    position:absolute;
+    left:0;
+    top:0;
+    width:220px;
+    height:110px;
+    backface-visibility:hidden;
+  }
+
+  .front{
+    border-radius:110px 110px 0 0;
+    background: conic-gradient(from -90deg at 50% 100%, green 0deg, blue 90deg, teal 180deg, blue 270deg, green 360deg);
+  }
+
+  .back{
+    border-radius:0 0 110px 110px;
+    background: conic-gradient(from -90deg at 50% 0%, yellow 0deg, orange 90deg, red 180deg, orange 270deg, yellow 360deg);
+    transform: rotateX(180deg);
+  }
+
+  #fullCircle{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    position:absolute;
+    left:0;
+    top:0;
+    display:none;
+    background: conic-gradient(
+      from -90deg,
+      green 0deg, blue 45deg, teal 90deg, blue 135deg, green 180deg,
+      yellow 180deg, orange 225deg, red 270deg, orange 315deg, yellow 360deg
+    );
+    opacity:0;
+    transition: opacity 1s ease-in;
+  }
+  #fullCircle.show{
+    display:block;
+    opacity:1;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="mover" id="mover">
+    <div class="flipInner" id="flipInner">
+      <div class="front"></div>
+      <div class="back"></div>
+    </div>
+  </div>
+  <div id="fullCircle"></div>
+</div>
+
+<script>
+  let flipCount = 0;
+  const maxFlips = 10;
+  let atBottom = false;
+
+  const mover = document.getElementById('mover');
+  const flipInner = document.getElementById('flipInner');
+  const fullCircle = document.getElementById('fullCircle');
+
+  const flipInterval = setInterval(() => {
+    atBottom = !atBottom;
+    mover.classList.toggle('atBottom', atBottom);
+    flipInner.classList.toggle('flipped', atBottom);
+    flipCount++;
+
+    if (flipCount >= maxFlips) {
+      clearInterval(flipInterval);
+      setTimeout(() => {
+        mover.style.display = 'none';
+        fullCircle.classList.add('show');
+      }, 1000);
+    }
+  }, 1000);
+</script>
+
+</body>
+</html>
